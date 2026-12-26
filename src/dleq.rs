@@ -7,7 +7,7 @@
 use curve25519_dalek::ristretto::RistrettoPoint;
 use curve25519_dalek::scalar::Scalar;
 use rand::rngs::OsRng;
-use sha2::{Sha256, Digest};
+use sha2::{Digest, Sha256};
 
 /// A DLEQ proof.
 #[derive(Debug, Clone)]
@@ -98,6 +98,7 @@ impl DLEQProof {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
 
     fn second_generator() -> RistrettoPoint {
         let hash = Sha256::digest(RISTRETTO_BASEPOINT_POINT.compress().as_bytes());
@@ -140,7 +141,7 @@ mod tests {
         let g1 = RISTRETTO_BASEPOINT_POINT;
         let g2 = second_generator();
         let (mut proof, p1, p2) = DLEQProof::prove(&x, &g1, &g2);
-        proof.s = proof.s + Scalar::from(1u64);
+        proof.s += Scalar::from(1u64);
         assert!(!proof.verify(&g1, &g2, &p1, &p2));
     }
 }
