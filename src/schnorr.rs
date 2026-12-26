@@ -7,7 +7,7 @@ use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
 use curve25519_dalek::ristretto::RistrettoPoint;
 use curve25519_dalek::scalar::Scalar;
 use rand::rngs::OsRng;
-use sha2::{Sha256, Digest};
+use sha2::{Digest, Sha256};
 
 /// The basepoint generator G.
 pub const G: RistrettoPoint = RISTRETTO_BASEPOINT_POINT;
@@ -40,7 +40,10 @@ impl SchnorrProof {
         // 4. Response: s = k + c * x
         let response = k + challenge * x;
 
-        SchnorrProof { commitment, response }
+        SchnorrProof {
+            commitment,
+            response,
+        }
     }
 
     /// Verify a Schnorr proof against a public key.

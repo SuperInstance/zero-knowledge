@@ -5,7 +5,7 @@
 
 use curve25519_dalek::ristretto::RistrettoPoint;
 use curve25519_dalek::scalar::Scalar;
-use sha2::{Sha256, Digest};
+use sha2::{Digest, Sha256};
 
 /// Fiat-Shamir hash utility for generating challenges from transcripts.
 #[derive(Debug, Clone)]
@@ -17,7 +17,9 @@ pub struct FiatShamirHash {
 impl FiatShamirHash {
     /// Create a new Fiat-Shamir hasher with a domain separator.
     pub fn new(context: &str) -> Self {
-        Self { context: context.to_string() }
+        Self {
+            context: context.to_string(),
+        }
     }
 
     /// Hash a single point into a scalar challenge.

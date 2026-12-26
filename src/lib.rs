@@ -12,14 +12,14 @@
 //! - [`sigma`] — Sigma protocol foundations
 //! - [`fiat_shamir`] — Fiat-Shamir heuristic for non-interactive proofs
 
-pub mod schnorr;
 pub mod dleq;
-pub mod range;
-pub mod sigma;
 pub mod fiat_shamir;
+pub mod range;
+pub mod schnorr;
+pub mod sigma;
 
-pub use schnorr::SchnorrProof;
 pub use dleq::DLEQProof;
-pub use range::RangeProof;
-pub use sigma::SigmaProtocol;
 pub use fiat_shamir::FiatShamirHash;
+pub use range::RangeProof;
+pub use schnorr::SchnorrProof;
+pub use sigma::SigmaProtocol;

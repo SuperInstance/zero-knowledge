@@ -21,7 +21,11 @@ pub struct SigmaProtocol {
 impl SigmaProtocol {
     /// Create a new sigma protocol transcript.
     pub fn new(commitment: RistrettoPoint, challenge: Scalar, response: Scalar) -> Self {
-        Self { commitment, challenge, response }
+        Self {
+            commitment,
+            challenge,
+            response,
+        }
     }
 
     /// Verify the sigma protocol using a verification function.
@@ -43,7 +47,11 @@ impl SigmaProtocol {
     pub fn simulate(challenge: Scalar, response: Scalar, basepoint: &RistrettoPoint) -> Self {
         // R = s*G - c*P where P is implied — for simulation we just compute s*G
         let commitment = response * basepoint - challenge * basepoint;
-        Self { commitment, challenge, response }
+        Self {
+            commitment,
+            challenge,
+            response,
+        }
     }
 }
 
@@ -74,9 +82,7 @@ mod tests {
         let sigma = SigmaProtocol::new(commitment, challenge, response);
 
         let pk = x * g;
-        let result = sigma.verify(|r, c, s| {
-            s * g == r + c * pk
-        });
+        let result = sigma.verify(|r, c, s| s * g == r + c * pk);
         assert!(result);
     }
 
