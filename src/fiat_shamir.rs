@@ -22,10 +22,18 @@ impl FiatShamirHash {
         }
     }
 
+    /// A hasher already fed the context, preceded by its length, so that
+    /// moving bytes between context and data changes the challenge.
+    fn start(&self) -> Sha256 {
+        let mut hasher = Sha256::new();
+        hasher.update((self.context.len() as u64).to_le_bytes());
+        hasher.update(self.context.as_bytes());
+        hasher
+    }
+
     /// Hash a single point into a scalar challenge.
     pub fn hash_point(&self, point: &RistrettoPoint) -> Scalar {
-        let mut hasher = Sha256::new();
-        hasher.update(self.context.as_bytes());
+        let mut hasher = self.start();
         hasher.update(point.compress().as_bytes());
         let hash = hasher.finalize();
         Scalar::from_bytes_mod_order(hash.into())
@@ -33,8 +41,7 @@ impl FiatShamirHash {
 
     /// Hash two points into a scalar challenge.
     pub fn hash_points(&self, p1: &RistrettoPoint, p2: &RistrettoPoint) -> Scalar {
-        let mut hasher = Sha256::new();
-        hasher.update(self.context.as_bytes());
+        let mut hasher = self.start();
         hasher.update(p1.compress().as_bytes());
         hasher.update(p2.compress().as_bytes());
         let hash = hasher.finalize();
@@ -43,8 +50,7 @@ impl FiatShamirHash {
 
     /// Hash multiple points into a scalar challenge.
     pub fn hash_many(&self, points: &[RistrettoPoint]) -> Scalar {
-        let mut hasher = Sha256::new();
-        hasher.update(self.context.as_bytes());
+        let mut hasher = self.start();
         for p in points {
             hasher.update(p.compress().as_bytes());
         }
@@ -54,8 +60,7 @@ impl FiatShamirHash {
 
     /// Hash arbitrary bytes with the context.
     pub fn hash_bytes(&self, data: &[u8]) -> Scalar {
-        let mut hasher = Sha256::new();
-        hasher.update(self.context.as_bytes());
+        let mut hasher = self.start();
         hasher.update(data);
         let hash = hasher.finalize();
         Scalar::from_bytes_mod_order(hash.into())
@@ -108,6 +113,13 @@ mod tests {
         let c1 = fs.hash_bytes(b"hello world");
         let c2 = fs.hash_bytes(b"hello world");
         assert_eq!(c1, c2);
+    }
+
+    #[test]
+    fn context_boundary_is_fixed() {
+        let a = FiatShamirHash::new("ab").hash_bytes(b"c");
+        let b = FiatShamirHash::new("a").hash_bytes(b"bc");
+        assert_ne!(a, b);
     }
 
     #[test]

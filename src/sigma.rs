@@ -43,10 +43,15 @@ impl SigmaProtocol {
         self.commitment != RistrettoPoint::identity()
     }
 
-    /// Create a simulated proof (for testing honest-verifier zero-knowledge).
-    pub fn simulate(challenge: Scalar, response: Scalar, basepoint: &RistrettoPoint) -> Self {
-        // R = s*G - c*P where P is implied — for simulation we just compute s*G
-        let commitment = response * basepoint - challenge * basepoint;
+    /// Simulate an accepting transcript for `public_key` without its secret:
+    /// `R = s*G - c*P`, so that `s*G == R + c*P`.
+    pub fn simulate(
+        challenge: Scalar,
+        response: Scalar,
+        basepoint: &RistrettoPoint,
+        public_key: &RistrettoPoint,
+    ) -> Self {
+        let commitment = response * basepoint - challenge * public_key;
         Self {
             commitment,
             challenge,
@@ -88,10 +93,14 @@ mod tests {
 
     #[test]
     fn sigma_simulated_proof() {
-        let challenge = Scalar::random(&mut OsRng);
-        let response = Scalar::random(&mut OsRng);
-        let sigma = SigmaProtocol::simulate(challenge, response, &RISTRETTO_BASEPOINT_POINT);
-        assert!(sigma.commitment_nonzero());
+        for _ in 0..20 {
+            let c = Scalar::random(&mut OsRng);
+            let s = Scalar::random(&mut OsRng);
+            let g = RISTRETTO_BASEPOINT_POINT;
+            let pk = Scalar::random(&mut OsRng) * g;
+            let t = SigmaProtocol::simulate(c, s, &g, &pk);
+            assert!(t.verify(|r, c, s| s * g == r + c * pk));
+        }
     }
 
     #[test]

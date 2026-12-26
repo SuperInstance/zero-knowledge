@@ -90,7 +90,7 @@ mod tests {
     fn tampered_response_fails() {
         let x = Scalar::random(&mut OsRng);
         let (mut proof, public_key) = SchnorrProof::prove(&x);
-        proof.response = proof.response + Scalar::from(1u64);
+        proof.response += Scalar::from(1u64);
         assert!(!proof.verify(&public_key));
     }
 

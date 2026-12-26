@@ -1,13 +1,15 @@
-# si-zero-knowledge
+# si-zero-knowledge: a teaching toy that must not protect anything
 
-Schnorr proofs, DLEQ proofs, range proofs, sigma protocol foundations,
+**A teaching toy: it has no published test vectors and no review, and it must not protect anything.**
+
+Schnorr proofs, DLEQ proofs, sigma protocol foundations,
 and Fiat-Shamir transform in Rust.
 
 ## Features
 
 - **Schnorr proofs** — proof of knowledge of discrete logarithm
 - **DLEQ proofs** — discrete log equality across two generators
-- **Range proofs** — simplified Bulletproofs-style range proofs
+- **Range proofs** — not supported: `prove` and `verify` return an error
 - **Sigma protocols** — generic commitment-challenge-response framework
 - **Fiat-Shamir** — non-interactive proof transform via hashing
 
@@ -24,4 +26,4 @@ assert!(proof.verify(&public_key));
 
 ## License
 
-MIT OR Apache-2.0
+MIT

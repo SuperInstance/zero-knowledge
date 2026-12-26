@@ -1,9 +1,10 @@
 [package]
 name = "si-zero-knowledge"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Schnorr proofs, DLEQ proofs, range proofs, sigma protocols, and Fiat-Shamir transform in Rust"
-license = "MIT OR Apache-2.0"
+description = "Teaching toy, must not protect anything: Schnorr and DLEQ proofs, sigma transcripts, Fiat-Shamir"
+license = "MIT"
+exclude = ["AGENT.md", "memory/"]
 authors = ["SuperInstance"]
 repository = "https://github.com/SuperInstance/zero-knowledge"
 keywords = ["zero-knowledge", "schnorr", "dleq", "proof", "cryptography"]
