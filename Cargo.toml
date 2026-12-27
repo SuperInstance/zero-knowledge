@@ -1,6 +1,6 @@
 [package]
 name = "si-zero-knowledge"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "Teaching toy, must not protect anything: Schnorr and DLEQ proofs, sigma transcripts, Fiat-Shamir"
 license = "MIT"
@@ -10,7 +10,6 @@ repository = "https://github.com/SuperInstance/zero-knowledge"
 keywords = ["zero-knowledge", "schnorr", "dleq", "proof", "cryptography"]
 categories = ["cryptography", "algorithms"]
 readme = "README.md"
-homepage = "https://github.com/SuperInstance/zero-knowledge"
 documentation = "https://docs.rs/si-zero-knowledge"
 
 [dependencies]

@@ -191,7 +191,7 @@ dependencies = [
 
 [[package]]
 name = "si-zero-knowledge"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "curve25519-dalek",
  "rand",
