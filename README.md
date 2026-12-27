@@ -13,6 +13,13 @@ and Fiat-Shamir transform in Rust.
 - **Sigma protocols** — generic commitment-challenge-response framework
 - **Fiat-Shamir** — non-interactive proof transform via hashing
 
+## Install
+
+```toml
+[dependencies]
+si-zero-knowledge = "0.2"
+```
+
 ## Usage
 
 ```rust
@@ -23,6 +30,17 @@ let secret = Scalar::random(&mut rand::rngs::OsRng);
 let (proof, public_key) = SchnorrProof::prove(&secret);
 assert!(proof.verify(&public_key));
 ```
+
+## Example
+
+`examples/basic.rs` creates and verifies a Schnorr proof and shows a wrong public key being rejected; `examples/proving_ground.rs` is the scale harness.
+
+```bash
+cargo run --example basic
+cargo run --release --example proving_ground
+```
+
+Measured scale numbers: [docs/THOR-PROVING-GROUND.md](docs/THOR-PROVING-GROUND.md).
 
 ## License
 
