@@ -1,6 +1,6 @@
 [package]
 name = "si-zero-knowledge"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2021"
 description = "Teaching toy, must not protect anything: Schnorr and DLEQ proofs, sigma transcripts, Fiat-Shamir"
 license = "MIT"

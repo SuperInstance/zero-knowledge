@@ -14,6 +14,7 @@
 //! - [`sigma`] — Sigma protocol foundations
 //! - [`fiat_shamir`] — Fiat-Shamir heuristic for non-interactive proofs
 
+#![forbid(unsafe_code)]
 pub mod dleq;
 pub mod fiat_shamir;
 pub mod range;
